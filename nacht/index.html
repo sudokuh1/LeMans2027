@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#010207">
+<meta name="color-scheme" content="dark">
+<title>24H · Le Mans</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#010207;color:#f9f6f1;font:14px system-ui,sans-serif;overflow:hidden}
+main{width:100%;height:100vh;height:100dvh;display:grid;place-items:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+video{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+nav{display:flex;align-items:center;gap:3px;position:absolute;left:max(5%,env(safe-area-inset-left));right:max(5%,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom),4%);cursor:default}
+button{color:inherit;border:0;background:transparent;min-width:44px;height:46px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 10px;text-shadow:0 1px 5px #000;filter:drop-shadow(0 1px 4px #0009);font:500 13px system-ui,sans-serif}
+button:focus-visible{outline:2px solid #ffdeaf}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+[hidden]{display:none!important}
+#sound{margin-left:auto}
+#bar{height:2px;flex:1;background:#ffffff42;overflow:hidden;position:relative;margin:0 9px}
+#progress{height:100%;background:#ffdfac;transform-origin:left;transform:scaleX(0)}
+a{color:inherit;position:absolute;top:10%}
+@media (max-aspect-ratio: 1/1){
+ video{height:min(100%,143vw);inset:50% 0 auto;transform:translateY(-50%);object-fit:cover;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+ nav{bottom:max(6%,env(safe-area-inset-bottom))}
+}
+@media (min-aspect-ratio:1/1){nav{bottom:max(2%,env(safe-area-inset-bottom));left:3%;right:3%}}
+</style>
+</head>
+<body>
+<main id="stage">
+<video id="film" playsinline muted autoplay preload="auto" poster="cover.jpg" src="Le-Mans-Nacht.mp4" aria-label="Einladung zu den 24 Stunden von Le Mans am 12. und 13. Juni 2027"></video>
+<nav aria-label="Wiedergabe">
+<button id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="icon" d="M8 5v14M16 5v14"/></svg></button>
+<div id="bar"><div id="progress"></div></div>
+<button id="sound" aria-label="Ton einschalten"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg><span id="hint">Ton an</span></button>
+</nav>
+<a hidden id="direct" href="Le-Mans-Nacht.mp4">Video öffnen</a>
+</main>
+<script>
+const $=id=>document.getElementById(id), v=$('film'), play=$('play'), sound=$('sound'), hint=$('hint')
+const cuts=[[0,48,50],[48,78,40],[78,96,60],[96,113,48],[113,132,34],[132,174,21],[174,187,49],[187,216,49],[216,246,52],[246,275,87,41],[275,300,15,51],[300,342,58],[342,353,58],[353,374,60,44],[374,393,40],[393,414,51,96],[414,462,53],[462,480,55],[480,518,60,41],[518,550,48],[550,564,21],[564,605,91,28],[605,720,50]]
+function paint(t){
+ const f=t*24, c=cuts.find(c=>f<c[1])||cuts.at(-1)
+ v.style.objectPosition=(c[2]+((c[3]??c[2])-c[2])*(f-c[0])/(c[1]-c[0]))+'% 50%'
+ $('progress').style.transform='scaleX('+Math.min(1,t/30)+')'
+}
+function tick(_,m){paint(m.mediaTime);v.requestVideoFrameCallback(tick)}
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(tick)
+else v.ontimeupdate=()=>paint(v.currentTime)
+function state(){
+ $('icon').setAttribute('d',v.ended?'M5 10a8 8 0 1 1 1 7M5 4v6h6':v.paused?'M7 4l12 8-12 8Z':'M8 5v14M16 5v14')
+ play.ariaLabel=v.ended?'Wiederholen':v.paused?'Abspielen':'Pause'
+ $('waves').setAttribute('d',v.muted?'m16 10 5 5m0-5-5 5':'M16 8q4 4 0 8M19 5q7 7 0 14')
+ hint.hidden=!v.muted;sound.ariaLabel=v.muted?'Ton einschalten':'Stummschalten'
+}
+function start(){if(v.ended)v.currentTime=0;v.play().catch(state)}
+function toggle(){v.paused?start():v.pause()}
+function audio(){v.muted=!v.muted;if(!v.muted&&v.paused)start();state()}
+play.onclick=toggle;sound.onclick=audio
+$('stage').onclick=e=>{if(!e.target.closest('nav,a'))v.muted?audio():toggle()}
+document.onkeydown=e=>{if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}if(e.code==='KeyM')audio()}
+v.onpause=v.onplay=v.onended=v.onvolumechange=state
+v.onerror=()=>$('direct').hidden=false
+state();start()
+</script>
+<!-- Inoffizieller Trailer. Bewegtbild über Pexels: Michael Pronin (29498800, 29498801, 29498807), 8 K (9738109, 9737833, 9737948), Jaxon Matthew Willis (13866430, 13866390, 13866263, 13866414, 13866489). Ton mit Ausschnitten aus den Rennaufnahmen von Jaxon Matthew Willis. Aufnahmen anderer Rennstrecken. -->
+</body></html>
