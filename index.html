@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050913">
+<meta name="robots" content="noindex,nofollow">
+<title>Eine Einladung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbf0;background:#030711;font:16px Arial,Helvetica,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+main{width:min(100vw,68vh);height:100vh;width:min(100vw,68dvh);height:100dvh;position:relative;background:#030711}
+video,.front{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.front{display:flex;flex-direction:column;align-items:center;text-align:center;padding: max(8vh,env(safe-area-inset-top)) 16px max(4vh,env(safe-area-inset-bottom));background:linear-gradient(#050917c9,#060e2033 36%,#05091611 54%,#050915da 78%,#050916 94%),url(start.jpg) center/cover}
+[hidden]{display:none!important}
+.flag{width:72px;height:4px;background:linear-gradient(90deg,#3675ee 33%,ivory 33% 66%,#ff3841 66%);transform:skew(-22deg)}
+svg{width:43%;height:22%;margin:4vh 0 auto;filter:drop-shadow(0 1px 5px #000)}
+button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+#go{background:#ffda99;color:#070e1c;min-height:56px;padding:0 28px;border-radius:4px;display:flex;align-items:center;gap:14px;letter-spacing:1.75px;text-transform:uppercase;font:bold italic clamp(14px,2.1vh,19px) Arial,sans-serif;box-shadow:0 6px 40px #0006;transition:transform .2s}
+#go:before{content:'';border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
+#go:active{transform:scale(.97)}
+.hint{font-weight:bold;font-size:11px;letter-spacing:2px;margin:2.4vh 0 5vh}
+a{color:inherit;text-underline-offset:3px}#open{font-size:13px;padding:12px;color:#c5c6cb}
+dialog{background:#0b1528;color:white;border:1px solid #676557;width:min(470px,94vw);max-height:85dvh;font-size:14px;line-height:1.48;padding:24px}dialog::backdrop{background:#000b}dialog a,dialog button{color:#ffda99}h2{font-size:20px;margin-top:0}form{text-align:right}dialog button{padding:9px 0}
+#err{background:#050916;padding:8px 10px;margin:5px}
+@media (max-height:510px){.front{padding:3vh 8px 0}#go{min-height:41px;padding:0 12px;letter-spacing:0;font-size:13px}.hint{margin:9px 0}#open{padding:7px}.flag{width:45px;height:3px}}
+</style>
+<main>
+<video id="film" playsinline controls preload="metadata" aria-label="Einladung zum 24-Stunden-Rennen von Le Mans" src="Le-Mans-2027.mp4"></video>
+<section class="front" id="front">
+<div class="flag"></div>
+<svg viewBox="32 248 535 355" aria-label="Streckenumriss von Le Mans" role="img"><path fill="none" stroke="#ffda99" stroke-width="8" stroke-linejoin="round" d="M196 585 158 589 140 589 128 585 115 571 108 572 95 559 86 553 82 549 78 533 75 529 62 527 54 520 49 511 43 502 43 498 54 482 89 452 218 388 227 389 235 380 391 303 397 294 409 294 435 283 541 261 554 262 556 264 548 334 530 387 512 421 500 443 483 452 483 456 496 479 496 481 442 503 405 528 383 547 373 547 360 538 353 537 338 541 329 552 322 556 314 555 303 548 299 547 276 553 265 553 225 571 221 576 212 580 210 583Z"/><circle cx="196" cy="585" r="10" fill="#ff403d"/></svg>
+<button id="go">Motor starten</button>
+<div class="hint">30 SEK. &nbsp; / &nbsp; MIT TON</div>
+<div id="err" hidden>Wiedergabe fehlgeschlagen. <a href="Le-Mans-2027.mp4">Video direkt öffnen</a></div>
+<button id="open">Bild &amp; Ton</button>
+</section>
+</main>
+<dialog id="credits">
+<h2>Bild &amp; Ton</h2>
+<p>Fotomontage mit Aufnahmen früherer Rennen, animierter Strecke, eigener Musik und historischen Motoraufnahmen. Die Motive wurden zugeschnitten und für den Film neu angeordnet. Die Tonaufnahmen sind gekürzt und abgemischt.</p>
+<p>Fotos unter <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+<ul>
+<li>Mike Roberts · <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_2007_-_Night.jpg">Abend</a>, <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_From_Above.jpg">Luftaufnahme</a></li>
+<li>Nic Redhead · <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg">Lichtspuren und Titelbild</a>, <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_pit_lane_at_night.jpg">Boxengasse</a>, <a href="https://commons.wikimedia.org/wiki/File:Porsche_20_at_night.jpg">Porsche</a></li>
+<li>Sander · <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Pits_at_Night.jpg">Tribüne und Riesenrad</a></li>
+</ul>
+<p>Mickael Le rouzic · <a href="https://commons.wikimedia.org/wiki/File:2024_24_Hours_of_Le_Mans_(54093434052).jpg">Ferrari 499P</a> unter <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+<p>Film und folgende Beiträge unter <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+<ul><li>Outletvalve · <a href="https://commons.wikimedia.org/wiki/File:Lemans.jpg">Boxenstopp</a></li>
+<li>Will Pittenger · <a href="https://commons.wikimedia.org/wiki/File:Circuit_de_la_Sarthe_track_map.svg">Streckenkarte</a>, vereinfacht und animiert</li>
+<li>Ed Pond (Edvvc) · <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F430_(2010).ogg">Ferrari F430 GT</a> und <a href="https://commons.wikimedia.org/wiki/File:Bentley-Speed-8-2003.ogg">Bentley Speed 8</a> beim Goodwood Festival of Speed 2010 und 2009</li></ul>
+<form method="dialog"><button>Schließen</button></form></dialog>
+<script>
+const $=s=>document.getElementById(s),film=$('film'),go=$('go'),front=$('front')
+$('open').onclick=()=>$('credits').showModal()
+function reset(){front.hidden=false;go.textContent='Noch einmal';go.disabled=false}
+go.onclick=async()=>{go.disabled=true;go.textContent='Startet …';$('err').hidden=true
+try{film.currentTime=0;film.muted=false;await film.play();front.hidden=true;go.disabled=false}
+catch(e){reset();$('err').hidden=false}}
+film.onended=reset
+</script></html>
